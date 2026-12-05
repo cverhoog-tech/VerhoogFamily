@@ -5,10 +5,10 @@
 
 var FAMILYAPP_APP_ICONS = Object.freeze({
   version: '7',
-  favicon: '/src/assets/brand/v6/familyapp-icon-192.png?v=8',
-  appleTouch: '/src/assets/brand/v6/familyapp-icon-192.png?v=8',
-  preview: '/src/assets/brand/v6/familyapp-icon-192.png?v=8',
-  login: '/src/assets/brand/v6/familyapp-icon-192.png?v=8'
+  favicon: '/assets/brand/v10/icon-192.png?v=10',
+  appleTouch: '/assets/brand/v10/icon-192.png?v=10',
+  preview: '/assets/brand/v10/icon-192.png?v=10',
+  login: '/assets/brand/v10/icon-192.png?v=10'
 });
 
 function ensureHeadLink(id, rel, href, sizes) {
@@ -38,12 +38,12 @@ function ensureLoginBrandV7() {
     var style = document.createElement('link');
     style.id = 'familyapp-login-brand-v7-style';
     style.rel = 'stylesheet';
-    style.href = '/src/styles/loginBrandV7.css?v=2';
+    style.href = '/src/styles/loginBrandV7.css?v=4';
     document.head.appendChild(style);
   }
   if (!window.FamilyAppLoginBrandV7 && !document.querySelector('script[data-familyapp-login-brand-v7]')) {
     var script = document.createElement('script');
-    script.src = '/src/core/loginBrandV7.js?v=2';
+    script.src = '/src/core/loginBrandV7.js?v=4';
     script.async = false;
     script.setAttribute('data-familyapp-login-brand-v7', '1');
     script.onerror = function(){ console.error('[FamilyApp] login brand v7 kon niet worden geladen'); };

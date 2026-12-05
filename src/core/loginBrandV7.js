@@ -48,12 +48,8 @@
     if(message&&(!sheet||!sheet.classList.contains('is-open')))setMessage(message);
   }
   function logoSvg(){
-    return '<svg viewBox="0 0 180 160" role="img" aria-label="FamilyApp">'
-      +'<defs><linearGradient id="flv7House" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9ea"/><stop offset="1" stop-color="#ead7b3"/></linearGradient><radialGradient id="flv7Glow" cx="50%" cy="78%" r="46%"><stop offset="0" stop-color="#fff6c7"/><stop offset=".45" stop-color="#f4c360"/><stop offset="1" stop-color="#b87818"/></radialGradient></defs>'
-      +'<path d="M90 10 22 62v71c0 9 7 16 16 16h29v-52c0-18 10-32 23-32s23 14 23 32v52h29c9 0 16-7 16-16V62L90 10Z" fill="url(#flv7House)"/>'
-      +'<path d="M90 66c14 0 24 14 24 31v39H66V97c0-17 10-31 24-31Z" fill="url(#flv7Glow)"/>'
-      +'<path d="M88 104c-10 8-24 13-33 24-8 9-12 21-13 32 18-16 39-19 52-28 12-8 18-18 16-29-4 8-11 14-22 20 16 5 31 15 46 37-15-32-25-45-46-56Z" fill="#fff8e6" opacity=".98"/>'
-      +'</svg>';
+    // Brand v10: teal house app icon (same artwork as the PWA Home Screen icon).
+    return '<img src="/assets/brand/v10/icon-512.png?v=10" alt="FamilyApp" width="108" height="108" decoding="async">';
   }
   function googleSvg(){
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.37Z"/><path fill="#34A853" d="M12 22c2.7 0 4.98-.9 6.64-2.4l-3.24-2.52c-.9.6-2.05.96-3.4.96-2.6 0-4.8-1.75-5.6-4.11H3.07v2.59A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.93A6 6 0 0 1 6.08 12c0-.67.12-1.32.32-1.93V7.48H3.07A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.52l3.33-2.59Z"/><path fill="#EA4335" d="M12 5.96c1.48 0 2.79.51 3.84 1.5l2.87-2.87A9.65 9.65 0 0 0 12 2a10 10 0 0 0-8.93 5.48l3.33 2.59C7.2 7.71 9.4 5.96 12 5.96Z"/></svg>';

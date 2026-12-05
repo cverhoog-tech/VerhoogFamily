@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#03706a">
+<title>Admin · Verhoog Family</title>
+<link rel="icon" href="/assets/brand/v10/icon-192.png?v=10">
+<style>
+:root{--bg:#f4f1e8;--surface:#fffdf7;--surface2:#efeadc;--text:#1f2a24;--muted:#6b7369;--border:rgba(40,60,45,.10);--pine:#03706a;--mint:#7fdb88;--orange:#f2901f;--warn:#b5651d;--bad:#a8423a;--ok:#2f7d3a;--bar:#03706a;--bar2:#7fdb88}
+@media(prefers-color-scheme:dark){:root{--bg:#111714;--surface:#19211d;--surface2:#212b26;--text:#eef2ec;--muted:#9aa59c;--border:rgba(220,235,225,.09);--bar:#3fb6ad;--bar2:#7fdb88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header img{width:44px;height:44px;border-radius:12px}
+header h1{margin:0;font-size:22px;letter-spacing:-.02em}
+header small{display:block;color:var(--muted);font-size:12px}
+header .sp{flex:1}
+button{font:inherit}
+.btn{border:0;border-radius:999px;background:var(--pine);color:#fff;font-weight:800;padding:9px 15px;cursor:pointer}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.hero{background:linear-gradient(135deg,#03706a,#0a8c81);color:#fff;border-radius:20px;padding:16px 16px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 26px rgba(3,112,106,.22)}
+.hero span{font-size:12px;font-weight:800;opacity:.85}
+.hero b{display:block;font-size:40px;line-height:1.05;letter-spacing:-.03em}
+.hero em{display:block;font-style:normal;font-size:12px;opacity:.85;margin-top:2px}
+.hero-split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hero-split div{background:rgba(255,255,255,.14);border-radius:13px;padding:8px 10px}
+.hero-split b{font-size:22px}
+@media(min-width:640px){.hero{flex-direction:row;align-items:center;justify-content:space-between}.hero-split{min-width:360px}}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.kpi span{color:var(--muted);font-size:12px;font-weight:700}
+.kpi em{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-top:2px}
+.kpi.live b{color:var(--ok)}
+.grid{display:grid;gap:12px}
+@media(min-width:900px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 14px 12px;min-width:0}
+.card h2{margin:0 0 2px;font-size:15px}
+.card p.sub{margin:0 0 12px;color:var(--muted);font-size:12px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;position:relative}
+.chart .b{width:100%;background:var(--bar);border-radius:4px 4px 1px 1px;min-height:1px}
+.chart .b.alt{background:var(--bar2)}
+.chart .col:hover .tip{display:block}
+.tip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:11px;padding:4px 7px;border-radius:7px;white-space:nowrap;z-index:2;pointer-events:none}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px;margin-top:5px}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:11.5px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hbars{display:flex;flex-direction:column;gap:7px}
+.hrow{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:8px;font-size:12.5px}
+.hrow .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cap .hrow .lbl{text-transform:capitalize}
+.hrow .track{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.hrow .fill{height:100%;background:var(--bar);border-radius:99px}
+.hrow .num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
+td.name{font-weight:750;white-space:normal;min-width:120px}
+.scroll{overflow-x:auto;margin:0 -14px;padding:0 14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px;opacity:.5}
+.dot.on{background:var(--ok);opacity:1;box-shadow:0 0 0 3px rgba(47,125,58,.18)}
+.sys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px}
+.sys dt{color:var(--muted)}
+.sys dd{margin:0;word-break:break-word}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:800}
+.pill.ok{background:rgba(47,125,58,.14);color:var(--ok)}
+.pill.bad{background:rgba(168,66,58,.14);color:var(--bad)}
+.state{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px 18px;text-align:center;max-width:560px;margin:40px auto}
+.state h2{margin:0 0 6px;font-size:17px}
+.state p{color:var(--muted);margin:6px 0}
+.state code{display:block;background:var(--surface2);border-radius:10px;padding:10px;margin:10px 0;font-size:12px;text-align:left;white-space:pre-wrap;word-break:break-all;color:var(--text)}
+.spinner{width:28px;height:28px;border:3px solid var(--surface2);border-top-color:var(--pine);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/assets/brand/v10/icon-192.png?v=10" alt="">
+    <div><h1>Admin</h1><small id="meta">Verhoog Family</small></div>
+    <div class="sp"></div>
+    <button class="btn ghost" id="back" type="button" onclick="location.href='/'">App</button>
+    <button class="btn" id="refresh" type="button">Vernieuwen</button>
+  </header>
+  <div id="state" class="state"><div class="spinner"></div><p>Gegevens laden…</p></div>
+  <main id="dash" class="hidden"></main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script>
+(function(){
+  'use strict';
+  var CONFIG={apiKey:"AIzaSyA4vXaF85pfv2Cxy5VG-KJXxsOG14UeN1s",authDomain:"verhoog-family.vercel.app",databaseURL:"https://verhoog-family-default-rtdb.europe-west1.firebasedatabase.app",projectId:"verhoog-family",storageBucket:"verhoog-family.firebasestorage.app",messagingSenderId:"216169661092",appId:"1:216169661092:web:ee86eb0b7b18bd4ae05c31"};
+  firebase.initializeApp(CONFIG);
+  var auth=firebase.auth(),currentUser=null,loading=false;
+  var $=function(id){return document.getElementById(id);};
+  function esc(v){var d=document.createElement('div');d.textContent=String(v==null?'':v);return d.innerHTML;}
+  function n(v){return Number(v||0).toLocaleString('nl-NL');}
+  var MONTHS=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  function shortDay(key){var p=String(key).split('-');return Number(p[2])+' '+MONTHS[Number(p[1])-1];}
+  function ago(ms){if(!ms)return '—';var s=Math.max(0,(Date.now()-ms)/1000);if(s<90)return 'net nu';if(s<3600)return Math.round(s/60)+' min geleden';if(s<86400)return Math.round(s/3600)+' uur geleden';var d=Math.round(s/86400);return d===1?'gisteren':d+' dagen geleden';}
+  function date(ms){return ms?new Date(ms).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):'—';}
+
+  function showState(title,body,extra){$('dash').classList.add('hidden');var s=$('state');s.classList.remove('hidden');s.innerHTML='<h2>'+esc(title)+'</h2>'+body+(extra||'');}
+  function showLoading(){var s=$('state');if(!$('dash').classList.contains('hidden'))return;s.classList.remove('hidden');s.innerHTML='<div class="spinner"></div><p>Gegevens laden…</p>';}
+
+  function kpi(label,value,note,cls){return '<div class="kpi '+(cls||'')+'"><span>'+esc(label)+'</span><b>'+value+'</b>'+(note?'<em>'+esc(note)+'</em>':'')+'</div>';}
+  function vbars(rows,valueKey,labelFn,tipFn,alt){
+    var max=Math.max(1,Math.max.apply(null,rows.map(function(r){return r[valueKey]||0;})));
+    return '<div class="chart">'+rows.map(function(r){var h=Math.round((r[valueKey]||0)/max*100);return '<div class="col"><div class="tip">'+esc(tipFn(r))+'</div><div class="b'+(alt?' alt':'')+'" style="height:'+h+'%"></div></div>';}).join('')+'</div>';
+  }
+  function hbars(rows,labelMap){
+    if(!rows.length)return '<p class="sub">Nog geen gegevens.</p>';
+    var max=Math.max(1,rows[0].count);
+    return '<div class="hbars">'+rows.map(function(r){return '<div class="hrow"><span class="lbl" title="'+esc(r.key)+'">'+esc(labelMap&&labelMap[r.key]||r.key)+'</span><span class="track"><span class="fill" style="display:block;width:'+Math.max(2,Math.round(r.count/max*100))+'%"></span></span><span class="num">'+n(r.count)+'</span></div>';}).join('')+'</div>';
+  }
+  var VOLUME_LABELS={tasks:'Taken',recipes:'Recepten',shoppingLists:'Boodschappenlijsten',calendarEvents:'Agenda-items',mealPlans:'Maaltijdplannen',mealProposals:'Maaltijdvoorstellen',cleaning:'Schoonmaken',finance:'Financiën',partyQuests:'Party quests',notes:'Notities'};
+
+  function render(s){
+    var t=s.totals,a=s.activeUsers,sys=s.system||{};
+    $('meta').textContent='Bijgewerkt '+new Date(s.generatedAt).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+' · '+(sys.environment||'')+(sys.commit?' · '+sys.commit:'');
+    var daily=s.daily||[];
+    var html='';
+    var u=s.uniqueUsers||{};
+    html+='<section class="hero"><div><span>Unieke gebruikers</span><b>'+n(u.allTime)+'</b><em>'+n(u.everActive)+' ooit actief geweest'+(u.neverActive?' · '+n(u.neverActive)+' nog nooit':'')+'</em></div>'
+      +'<div class="hero-split"><div><b>'+n(a.today)+'</b><span>vandaag</span></div><div><b>'+n(a.week)+'</b><span>deze week</span></div><div><b>'+n(a.month)+'</b><span>deze maand</span></div></div></section>';
+    html+='<section class="kpis">'
+      +kpi('Nu online',n(t.onlineNow),'mensen met de app open','live')
+      +kpi('Accounts',n(t.accounts),'geregistreerd in totaal')
+      +kpi('Huishoudens',n(t.households))
+      +kpi('Gezinsleden',n(t.members),'actieve leden in huishoudens')
+      +kpi('Acties (7 dagen)',n(t.events7d),n(t.events30d)+' in 30 dagen')
+      +kpi('Boodschappen open',n(t.shoppingOpen),n(t.shoppingDone)+' afgevinkt')
+      +'</section>';
+    html+='<div class="grid">';
+    html+='<section class="card"><h2>Activiteit per dag</h2><p class="sub">Acties in de app (taken, boodschappen, schoonmaken, …) over de laatste 30 dagen</p>'
+      +vbars(daily,'events',null,function(r){return shortDay(r.day)+': '+n(r.events)+' acties';})
+      +'<div class="axis"><span>'+(daily[0]?shortDay(daily[0].day):'')+'</span><span>'+(daily[15]?shortDay(daily[15].day):'')+'</span><span>vandaag</span></div></section>';
+    html+='<section class="card"><h2>Unieke gebruikers per dag</h2><p class="sub">Verschillende mensen die per dag iets deden in de app</p>'
+      +vbars(daily,'users',null,function(r){return shortDay(r.day)+': '+n(r.users)+' personen';},true)
+      +'<div class="axis"><span>'+(daily[0]?shortDay(daily[0].day):'')+'</span><span>'+(daily[15]?shortDay(daily[15].day):'')+'</span><span>vandaag</span></div></section>';
+    var weekly=s.weekly||[];
+    html+='<section class="card"><h2>Unieke gebruikers per week</h2><p class="sub">Verschillende mensen die de app per week gebruikten, laatste 12 weken</p>'
+      +vbars(weekly,'users',null,function(r){return 'week van '+shortDay(r.weekStart)+': '+n(r.users)+' personen';},true)
+      +'<div class="axis"><span>'+(weekly[0]?shortDay(weekly[0].weekStart):'')+'</span><span>deze week</span></div></section>';
+    html+='</div><div class="grid two" style="margin-top:12px">';
+    html+='<section class="card cap"><h2>Meest gebruikte onderdelen</h2><p class="sub">Acties per module, laatste 30 dagen</p>'+hbars(s.modules||[])+'</section>';
+    var hourly=(s.hourly||[]).map(function(v,i){return{h:i,v:v};});
+    html+='<section class="card"><h2>Tijdstip van gebruik</h2><p class="sub">Acties per uur van de dag (laatste 30 dagen)</p>'
+      +vbars(hourly,'v',null,function(r){return r.h+':00 – '+r.h+':59: '+n(r.v);})
+      +'<div class="axis"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></section>';
+    html+='</div>';
+    html+='<section class="card" style="margin-top:12px"><h2>Huishoudens</h2><p class="sub">Gesorteerd op laatst actief</p><div class="scroll"><table><thead><tr><th>Huishouden</th><th>Leden</th><th>Actief 7d</th><th>Acties 7d</th><th>Acties 30d</th><th>Items</th><th>Laatst actief</th><th>Aangemaakt</th></tr></thead><tbody>'
+      +(s.households||[]).map(function(h){return '<tr><td class="name"><span class="dot'+(h.online?' on':'')+'"></span>'+esc(h.name)+'</td><td>'+n(h.members)+'</td><td>'+n(h.active7d)+'</td><td>'+n(h.events7d)+'</td><td>'+n(h.events30d)+'</td><td>'+n(h.dataItems)+'</td><td>'+esc(ago(h.lastActive))+'</td><td>'+esc(date(h.createdAt))+'</td></tr>';}).join('')
+      +'</tbody></table></div></section>';
+    html+='<div class="grid two" style="margin-top:12px">';
+    html+='<section class="card"><h2>Opgeslagen gegevens</h2><p class="sub">Aantal items per onderdeel, alle huishoudens samen</p>'+hbars(s.dataVolume||[],VOLUME_LABELS)+'</section>';
+    var growth=s.growth||[];
+    html+='<section class="card"><h2>Groei per maand</h2><p class="sub">Nieuwe huishoudens en gezinsleden</p>'
+      +(growth.length?'<table><thead><tr><th>Maand</th><th>Huishoudens</th><th>Leden</th></tr></thead><tbody>'+growth.slice(-12).reverse().map(function(g){var p=g.month.split('-');return '<tr><td>'+MONTHS[Number(p[1])-1]+' '+p[0]+'</td><td>'+n(g.households)+'</td><td>'+n(g.members)+'</td></tr>';}).join('')+'</tbody></table>':'<p class="sub">Nog geen gegevens.</p>')+'</section>';
+    html+='</div><div class="grid two" style="margin-top:12px">';
+    html+='<section class="card"><h2>Meest voorkomende acties</h2><p class="sub">Technische actietypes, laatste 30 dagen</p>'+hbars(s.eventTypes||[])+'</section>';
+    html+='<section class="card"><h2>Systeem</h2><p class="sub">Status van de installatie</p><dl class="sys">'
+      +'<dt>Push-meldingen</dt><dd>'+(sys.pushConfigured?'<span class="pill ok">Ingesteld</span>':'<span class="pill bad">Niet ingesteld</span> sleutels ontbreken in deze omgeving')+'</dd>'
+      +'<dt>Omgeving</dt><dd>'+esc(sys.environment||'—')+(sys.region?' · '+esc(sys.region):'')+'</dd>'
+      +'<dt>Versie</dt><dd>'+esc(sys.commit||'—')+(sys.branch?' ('+esc(sys.branch)+')':'')+'</dd>'
+      +'<dt>Laatste wijziging</dt><dd>'+esc(sys.commitMessage||'—')+'</dd>'
+      +'<dt>Jouw rol</dt><dd>'+esc(s.viewer&&s.viewer.role||'—')+'</dd>'
+      +'</dl></section></div>';
+    $('dash').innerHTML=html;$('state').classList.add('hidden');$('dash').classList.remove('hidden');
+  }
+
+  function load(){
+    if(!currentUser||loading)return;loading=true;showLoading();$('refresh').disabled=true;
+    currentUser.getIdToken().then(function(token){
+      return fetch('/api/admin-stats',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+    }).then(function(res){return res.json().catch(function(){return{ok:false,error:'HTTP_'+res.status};});}).then(function(body){
+      if(body&&body.ok){render(body.stats);return;}
+      var code=body&&body.error||'ONBEKEND';
+      if(code==='ADMIN_FORBIDDEN'){
+        showState('Geen admin-rechten','<p>Je bent ingelogd, maar dit account heeft (nog) geen admin-rol.</p><p>Voeg in de Firebase Console onder Realtime Database deze regel toe op <b>platformAdmins/'+esc(currentUser.uid)+'</b>:</p>','<code>{\n  "uid": "'+esc(currentUser.uid)+'",\n  "role": "superadmin",\n  "status": "active"\n}</code><p>Jouw UID: <b>'+esc(currentUser.uid)+'</b></p>');
+      }else if(code==='ADMIN_SERVER_NOT_CONFIGURED'){
+        showState('Server nog niet ingesteld','<p>De Firebase-servicesleutels ontbreken in deze Vercel-omgeving (FAMILYAPP_FIREBASE_SERVICE_CLIENT_EMAIL en FAMILYAPP_FIREBASE_SERVICE_PRIVATE_KEY).</p><p>Zet ze in Vercel ook op <b>Production</b> en deploy opnieuw.</p>');
+      }else{
+        showState('Laden mislukt','<p>Foutcode: '+esc(code)+'</p><p>Probeer het opnieuw met Vernieuwen.</p>');
+      }
+    }).catch(function(){showState('Geen verbinding','<p>Kon het dashboard niet bereiken. Controleer je internet en probeer opnieuw.</p>');})
+    .then(function(){loading=false;$('refresh').disabled=false;});
+  }
+
+  $('refresh').onclick=load;
+  auth.onAuthStateChanged(function(user){
+    currentUser=user;
+    if(!user){showState('Niet ingelogd','<p>Log eerst in in de app; daarna werkt deze pagina automatisch.</p>','<p><button class="btn" type="button" onclick="location.href=\'/\'">Naar de app</button></p>');return;}
+    load();
+  });
+})();
+</script>
+</body>
+</html>

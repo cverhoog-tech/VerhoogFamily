@@ -47,12 +47,12 @@ assert(css.includes('-webkit-font-smoothing:antialiased')&&css.includes('shape-r
 assert(!css.includes('left:50%;transform:translateX(-50%)'),'brand text must avoid half-pixel centering transforms');
 assert(!/backdrop-filter/.test(css),'login surface must avoid repaint-heavy backdrop filters');
 assert(!/animation\s*:/.test(css),'login surface must not run continuous animations');
-assert(appIcon.includes('/src/styles/loginBrandV7.css?v=2')&&appIcon.includes('/src/core/loginBrandV7.js?v=2'),'canonical startup must load polished v7.1 login assets');
+assert(appIcon.includes('/src/styles/loginBrandV7.css?v=4')&&appIcon.includes('/src/core/loginBrandV7.js?v=4'),'canonical startup must load polished v7.1 login assets');
 assert(!appIcon.includes('loginBrandV6'),'canonical startup must no longer load the screenshot-based v6 login');
-assert(shell.includes('/src/styles/loginBrandV7.css?v=2')&&shell.includes('/src/core/loginBrandV7.js?v=2'),'served root shell must explicitly include polished v7.1 assets');
-assert(shell.includes("replaceAll('src/core/appIcon.js?v=6', 'src/core/appIcon.js?v=10')"),'served root shell must bust the current app identity loader cache');
+assert(shell.includes('/src/styles/loginBrandV7.css?v=4')&&shell.includes('/src/core/loginBrandV7.js?v=4'),'served root shell must explicitly include polished v7.1 assets');
+assert(shell.includes("replaceAll('src/core/appIcon.js?v=6', 'src/core/appIcon.js?v=11')"),'served root shell must bust the current app identity loader cache');
 assert(shell.includes("authenticatedSessionController.js?v=5"),'served root shell must bust the lifecycle-safe session controller cache');
 assert(routes.includes('"dest": "/api/app-v7"'),'Vercel root must route through the native v7 shell');
 assert(manifest.includes('"theme_color": "#0b3428"'),'PWA theme must match deep-pine brand');
-assert(manifest.includes('/?brand=v9'),'PWA start URL must identify the current v9 icon/cache generation');
+assert(manifest.includes('/?brand=v10'),'PWA start URL must identify the current v10 icon/cache generation');
 console.log('FamilyApp native login brand v7.1 + signed-out resume guard contract OK');

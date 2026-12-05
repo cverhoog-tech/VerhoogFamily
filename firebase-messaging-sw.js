@@ -14,7 +14,7 @@
 importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js');
 
-var FAMILYAPP_STATIC_CACHE_VERSION='familyapp-static-v6';
+var FAMILYAPP_STATIC_CACHE_VERSION='familyapp-static-v7';
 var FAMILYAPP_STATIC_CACHE_PREFIX='familyapp-static-';
 var FAMILYAPP_STATIC_EXT_RE=/\.(?:css|js|mjs|png|jpg|jpeg|webp|svg|gif|ico|woff|woff2|ttf|otf|json)$/i;
 var FAMILYAPP_SENSITIVE_QUERY_RE=/(?:^|_)(?:token|auth|session|code|secret|key|credential)(?:$|_)/i;
@@ -125,8 +125,8 @@ messaging.onBackgroundMessage(function(payload){
   var title=String(data.title||'FamilyApp');
   var options={
     body:String(data.body||'Je hebt een nieuwe melding.'),
-    icon:'/api/brand-icon?variant=192&v=8',
-    badge:'/api/brand-icon?variant=192&v=8',
+    icon:'/api/brand-icon?variant=192&v=10',
+    badge:'/api/brand-icon?variant=192&v=10',
     tag:String(data.notificationId||data.eventKey||'familyapp-notification'),
     renotify:false,
     data:{

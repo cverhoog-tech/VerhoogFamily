@@ -104,7 +104,7 @@ function installCardMarkup(state) {
     return `
       <section class="profile-card" style="padding:16px">
         <div style="display:flex;align-items:center;gap:12px">
-          <img src="/apple-touch-icon.png?v=hq2" alt="FamilyApp" style="width:48px;height:48px;border-radius:12px;flex-shrink:0">
+          <img src="/assets/brand/v10/icon-180.png?v=10" alt="FamilyApp" style="width:48px;height:48px;border-radius:12px;flex-shrink:0">
           <div style="flex:1;min-width:0">
             <h2 style="margin:0 0 3px">${profileT('profile.install.installedTitle', 'FamilyApp geïnstalleerd')}</h2>
             <p style="margin:0;color:var(--c-text2);font-size:12px;line-height:1.45">${profileT('profile.install.installedCopy', 'Je gebruikt FamilyApp al vanaf je beginscherm.')}</p>
@@ -121,7 +121,7 @@ function installCardMarkup(state) {
   return `
     <section class="profile-card" style="padding:16px">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:13px">
-        <img src="/apple-touch-icon.png?v=hq2" alt="FamilyApp" style="width:52px;height:52px;border-radius:13px;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.10)">
+        <img src="/assets/brand/v10/icon-180.png?v=10" alt="FamilyApp" style="width:52px;height:52px;border-radius:13px;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.10)">
         <div style="min-width:0">
           <h2 style="margin:0 0 4px">${profileT('profile.install.homeTitle', 'FamilyApp op beginscherm')}</h2>
           <p style="margin:0;color:var(--c-text2);font-size:12px;line-height:1.45">${copy}</p>
@@ -158,7 +158,7 @@ function instructionModalMarkup(state) {
       <div style="width:100%;max-width:480px;background:var(--c-surface);border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.2)">
         <div style="width:42px;height:4px;border-radius:999px;background:var(--c-border);margin:0 auto 16px"></div>
         <div style="display:flex;align-items:center;gap:12px">
-          <img src="/apple-touch-icon.png?v=hq2" alt="FamilyApp" style="width:52px;height:52px;border-radius:13px">
+          <img src="/assets/brand/v10/icon-180.png?v=10" alt="FamilyApp" style="width:52px;height:52px;border-radius:13px">
           <div><h2 style="margin:0 0 3px;font-size:18px">${profileT('profile.install.modalTitle', 'Zet FamilyApp op je beginscherm')}</h2><p style="margin:0;color:var(--c-text2);font-size:12px">${profileT('profile.install.modalSubtitle', 'Eenmalig instellen, daarna open je hem als app.')}</p></div>
         </div>
         ${state.ios ? iosSteps : browserSteps}

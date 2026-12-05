@@ -30,15 +30,15 @@ module.exports = async function handler(req, res) {
   body = body
     .replace('src/core/navigation.js"', 'src/core/navigation.js?v=cleaning-refresh-1"')
     .replace('<html lang="nl">', '<html lang="nl" class="familyapp-auth-prepaint">')
-    .replaceAll('/api/brand-icon?variant=192&v=5', '/api/brand-icon?variant=192&v=9')
-    .replaceAll('/api/brand-icon?variant=180&v=5', '/api/brand-icon?variant=180&v=9')
-    .replaceAll('/api/brand-icon?variant=32&v=5', '/api/brand-icon?variant=32&v=9')
-    .replaceAll('/api/brand-icon?variant=login&v=5-login1', '/api/brand-icon?variant=login&v=9-login1')
-    .replaceAll('manifest.json?v=5', 'manifest.json?v=9')
-    .replaceAll('src/core/appIcon.js?v=6', 'src/core/appIcon.js?v=10')
+    .replaceAll('/api/brand-icon?variant=192&v=5', '/api/brand-icon?variant=192&v=10')
+    .replaceAll('/api/brand-icon?variant=180&v=5', '/api/brand-icon?variant=180&v=10')
+    .replaceAll('/api/brand-icon?variant=32&v=5', '/api/brand-icon?variant=32&v=10')
+    .replaceAll('/api/brand-icon?variant=login&v=5-login1', '/api/brand-icon?variant=login&v=10-login1')
+    .replaceAll('manifest.json?v=5', 'manifest.json?v=10')
+    .replaceAll('src/core/appIcon.js?v=6', 'src/core/appIcon.js?v=11')
     .replaceAll('src/core/authenticatedSessionController.js?v=3', 'src/core/authenticatedSessionController.js?v=5')
     .replaceAll('src/core/googleAuthMobileFix.js?v=2', 'src/core/googleAuthMobileFix.js?v=3')
-    .replaceAll('/src/core/loginBrandV7.js?v=2', '/src/core/loginBrandV7.js?v=3')
+    .replaceAll('/src/core/loginBrandV7.js?v=2', '/src/core/loginBrandV7.js?v=4')
     .replaceAll('src/modules/tasks/v3/taskOverviewV3.js?v=3', 'src/modules/tasks/v3/taskOverviewV3.js?v=4')
     .replaceAll('content="#140724"', 'content="#0b3428"');
 
@@ -60,8 +60,8 @@ module.exports = async function handler(req, res) {
       + 'html.familyapp-auth-locked #login-screen,html.familyapp-auth-locked #household-onboarding{visibility:visible!important;pointer-events:auto!important}\n'
       + '</style>\n</head>');
   }
-  if (!body.includes('loginBrandV7.css?v=2')) {
-    body = body.replace('</head>', '  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>\n  <link rel="stylesheet" href="/src/styles/loginBrandV7.css?v=2">\n</head>');
+  if (!body.includes('loginBrandV7.css?v=4')) {
+    body = body.replace('</head>', '  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>\n  <link rel="stylesheet" href="/src/styles/loginBrandV7.css?v=4">\n</head>');
   }
   if (!body.includes('tasksV3.css?v=2')) {
     body = body.replace('</head>', '  <link rel="stylesheet" href="/src/styles/tasksV3.css?v=2">\n</head>');
@@ -87,8 +87,8 @@ module.exports = async function handler(req, res) {
   if (!body.includes('cleaning-sheet-consistency-v1.css?v=1')) {
     body = body.replace('</head>', '  <link rel="stylesheet" href="/src/styles/cleaning-sheet-consistency-v1.css?v=1">\n</head>');
   }
-  if (!body.includes('loginBrandV7.js?v=3')) {
-    body = body.replace('</body>', '  <script src="/src/core/loginBrandV7.js?v=3"></script>\n</body>');
+  if (!body.includes('loginBrandV7.js?v=4')) {
+    body = body.replace('</body>', '  <script src="/src/core/loginBrandV7.js?v=4"></script>\n</body>');
   }
   if (!body.includes('microsoftAuthV1.js?v=1')) {
     body = body.replace('</body>', '  <script src="/src/core/microsoftAuthV1.js?v=1"></script>\n</body>');
@@ -99,8 +99,8 @@ module.exports = async function handler(req, res) {
   if (!body.includes('manualRegistrationBetaV1.js?v=1')) {
     body = body.replace('</body>', '  <script src="/src/core/manualRegistrationBetaV1.js?v=1"></script>\n</body>');
   }
-  if (!body.includes('pwaIconV8.js?v=2')) {
-    body = body.replace('</body>', '  <script src="/src/core/pwaIconV8.js?v=2"></script>\n</body>');
+  if (!body.includes('pwaIconV8.js?v=3')) {
+    body = body.replace('</body>', '  <script src="/src/core/pwaIconV8.js?v=3"></script>\n</body>');
   }
   if (!body.includes('cleaningMoreMenuIcon.js?v=1')) {
     body = body.replace('</body>', '  <script src="/src/core/cleaningMoreMenuIcon.js?v=1"></script>\n</body>');

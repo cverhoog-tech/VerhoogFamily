@@ -18,7 +18,7 @@ ok(sw.includes('FAMILYAPP_CACHE_MAX_ENTRIES=140'),'cache is size-bounded');
 ok(sw.includes("self.addEventListener('activate'")&&sw.includes('caches.delete(key)'),'old cache generations are removed');
 ok(sw.includes("self.addEventListener('message'")&&sw.includes('familyapp:clear-static-cache'),'explicit cache-clear hook exists');
 ok(sw.includes('messaging.onBackgroundMessage'),'push background handling remains in shared worker');
-ok(sw.includes("icon:'/api/brand-icon?variant=192&v=8'")&&sw.includes("badge:'/api/brand-icon?variant=192&v=8'"),'push surfaces use canonical opaque FamilyApp PWA-v8 icon generation');
+ok(sw.includes("icon:'/api/brand-icon?variant=192&v=10'")&&sw.includes("badge:'/api/brand-icon?variant=192&v=10'"),'push surfaces use canonical opaque FamilyApp PWA-v8 icon generation');
 ok(push.includes("VERSION='1.2.0'"),'push service version remains at shared-worker generation');
 ok(push.includes('function ensureSharedWorker()'),'shared worker registration helper exists');
 ok(push.includes("register('/firebase-messaging-sw.js',{scope:'/',updateViaCache:'none'})"),'shared worker registers at root without HTTP cache pinning');

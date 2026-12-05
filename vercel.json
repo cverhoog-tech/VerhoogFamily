@@ -13,6 +13,10 @@
       "dest": "/api/app-v7"
     },
     {
+      "src": "^/admin/?$",
+      "dest": "/admin.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/$1"
     }

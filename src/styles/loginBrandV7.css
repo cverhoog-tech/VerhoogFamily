@@ -39,8 +39,8 @@ html.familyapp-auth-sheet-open,html.familyapp-auth-sheet-open body{overflow:hidd
   width:min(86vw,420px);text-align:center;color:var(--flv7-cream);
   text-shadow:0 2px 20px rgba(0,0,0,.3);
 }
-.familyapp-login-v7 .flv7-mark{width:clamp(74px,20vw,108px);height:clamp(66px,18vw,96px);margin:0 auto -2px}
-.familyapp-login-v7 .flv7-mark svg{display:block;width:100%;height:100%}
+.familyapp-login-v7 .flv7-mark{width:clamp(78px,21vw,104px);height:clamp(78px,21vw,104px);margin:0 auto 6px}
+.familyapp-login-v7 .flv7-mark svg,.familyapp-login-v7 .flv7-mark img{display:block;width:100%;height:100%;border-radius:23%;box-shadow:0 10px 26px rgba(0,0,0,.22)}
 .familyapp-login-v7 .flv7-wordmark{font-size:clamp(38px,10.7vw,58px);line-height:.98;font-weight:520;letter-spacing:-.055em;color:#fff8e8}
 .familyapp-login-v7 .flv7-subtitle{margin-top:12px;font-size:clamp(10px,2.55vw,13px);font-weight:700;letter-spacing:.36em;color:#f7ead3;white-space:nowrap}
 .familyapp-login-v7 .flv7-tagline{
@@ -147,7 +147,7 @@ html.familyapp-auth-sheet-open,html.familyapp-auth-sheet-open body{overflow:hidd
   .familyapp-login-v7 .flv7-values span{font-size:7px}
   .familyapp-login-v7 .flv7-tagline{bottom:14px;font-size:13px}
   .familyapp-login-v7 .flv7-brand{top:15px}
-  .familyapp-login-v7 .flv7-mark{width:70px;height:62px}
+  .familyapp-login-v7 .flv7-mark{width:70px;height:70px}
   .familyapp-login-v7 .flv7-wordmark{font-size:36px}
   .familyapp-login-v7 .flv7-subtitle{margin-top:8px;font-size:9px}
 }

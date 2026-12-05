@@ -4,8 +4,8 @@
   window.__familyAppPwaIconV8=true;
 
   // File name is kept for compatibility with the existing shell contract;
-  // the runtime now serves the v9 Home Screen artwork.
-  var V='9';
+  // the runtime now serves the v10 Home Screen artwork.
+  var V='10';
   var icons={
     apple:'/api/brand-icon?variant=180&v='+V,
     favicon:'/api/brand-icon?variant=32&v='+V,
