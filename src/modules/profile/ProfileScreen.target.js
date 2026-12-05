@@ -32,16 +32,17 @@ function languageCardMarkup() {
   ];
 
   return `
-    <section class="profile-card" style="padding:16px">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px">
-        <div style="min-width:0;flex:1">
-          <h2 style="margin:0 0 4px">${profileT('profile.language.title', 'Taal')}</h2>
-          <p style="margin:0;color:var(--c-text2);font-size:12px;line-height:1.45">${profileT('profile.language.subtitle', 'Kies de taal van FamilyApp op dit apparaat.')}</p>
+    <section class="profile-card profile-language-card">
+      <div class="profile-section-head">
+        <span class="profile-section-icon">🌐</span>
+        <div class="profile-section-copy">
+          <h2>${profileT('profile.language.title', 'Taal')}</h2>
+          <p>${profileT('profile.language.subtitle', 'Kies de taal van FamilyApp op dit apparaat.')}</p>
         </div>
-        <select data-language-select aria-label="${profileT('profile.language.title', 'Taal')}" style="min-width:132px;max-width:48%;min-height:42px;border:1.5px solid var(--c-border);border-radius:12px;background:var(--c-surface2);color:var(--c-text);font-size:12px;font-weight:800;padding:8px 30px 8px 10px">
-          ${options.map((item) => `<option value="${escapeAttribute(item.code)}" ${item.code === preference ? 'selected' : ''}>${escapeAttribute(item.nativeName)}</option>`).join('')}
-        </select>
       </div>
+      <select data-language-select aria-label="${profileT('profile.language.title', 'Taal')}" style="width:100%;margin-top:0;min-height:46px;border:1.5px solid var(--c-border);border-radius:14px;background:var(--c-surface2);color:var(--c-text);font-size:14px;font-weight:800;padding:10px 12px">
+        ${options.map((item) => `<option value="${escapeAttribute(item.code)}" ${item.code === preference ? 'selected' : ''}>${escapeAttribute(item.nativeName)}</option>`).join('')}
+      </select>
     </section>`;
 }
 
@@ -486,9 +487,9 @@ export function renderProfileScreen(container, options = {}) {
         <input class="profile-upload-input" type="file" accept="image/*" hidden>
       </section>
 
-      ${installCardMarkup(installState)}
-
       ${languageCardMarkup()}
+
+      ${installCardMarkup(installState)}
 
       <section class="profile-card">
         <div class="profile-section-head">
