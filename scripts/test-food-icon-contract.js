@@ -35,7 +35,7 @@ assert(meals.includes("foodIcon(type,'sm')"),'meal slots must render canonical s
 assert(shell.includes('src/ui/icons/familyAppFoodIconResolver.js?v=1'),'runtime must load food resolver');
 assert(shell.includes('src/modules/recipes/recipeEditorPopup.js?v=2'),'runtime must cache-bust migrated recipe editor');
 assert(shell.includes('src/ui/icons/familyAppUtilityIconResolver.js?v=5'),'runtime must cache-bust updated utility resolver');
-assert(shell.includes('src/modules/shop/shoppingPageV2.js?v=1'),'runtime must load rebuilt shopping UI');
+assert(shell.includes('src/modules/shop/shoppingPageV2.js?v=2'),'runtime must load rebuilt shopping UI');
 assert(shell.includes('src/modules/meals/meals.js?v=4'),'runtime must cache-bust migrated meals UI');
 
 assert(taskStatus.includes('STEP 2B.6 — Tasks icon/detail/create presentation'),'frozen task baseline status missing');

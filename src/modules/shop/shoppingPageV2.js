@@ -1,14 +1,16 @@
 'use strict';
 // ============================================================
-// SHOPPING PAGE v2.1.0
+// SHOPPING PAGE v2.2.0
 // STEP 7 mobile-first presentation rebuild.
+// v2.2.0 groups products per store section (Groente, Zuivel, Snacks, ...)
+// in a supermarket walking order, so you can pick everything per aisle.
 // Fast keyed interaction stays intact; this revision restores the lighter
 // pre-rework list selector and refines product controls.
 // ============================================================
 (function(){
   if(window.ShoppingPageV2)return;
 
-  var VERSION='2.1.0';
+  var VERSION='2.2.0';
   var FLUSH_IDLE_MS=220;
   var STYLE_ID='shopping-page-v2-style';
   var mounted=false;
@@ -30,10 +32,19 @@
   function toast(message){if(typeof window.showToast==='function')window.showToast(message);}
   function icon(key,size){var r=window.FamilyAppIconRenderer;return r&&typeof r.render==='function'?r.render(key,{size:size||'sm',label:false,className:'fa-utility-icon'}):'';}
   function utilityIcon(item,size){var r=window.FamilyAppUtilityIconResolver;return r&&typeof r.render==='function'?r.render(item&&item.cat,item&&item.photo,{size:size||'lg',name:item&&item.name||''}):'';}
-  function category(item){var value=String(item&&item.cat||'').trim();return value||tr('shop.other','Overig');}
+  // Items saved before section recognition existed may still carry Overig: regroup them by name (display only, no write).
+  var reclassifyCache={};
+  function category(item){var value=String(item&&item.cat||'').trim();if(value&&value!=='Overig')return value;var name=String(item&&item.name||'').trim(),c=window.GroceryProductClassifier;if(!name||!c||typeof c.classify!=='function')return 'Overig';if(!Object.prototype.hasOwnProperty.call(reclassifyCache,name)){var hit=null;try{hit=c.classify(name);}catch(error){}reclassifyCache[name]=hit&&hit.category||'Overig';}return reclassifyCache[name];}
+  // Supermarket walking order: fresh first, household/non-food last, unknown before Overig.
+  var CATEGORY_ORDER=['Groente','Fruit','Brood','Ontbijt','Zuivel','Vlees','Vis','Vega','Voorraad','Snacks','Dranken','Diepvries','Huishouden','Verzorging','Baby','Huisdieren','Elektronica','Wonen','Reizen'];
+  var CATEGORY_I18N={Groente:'grocery.cat.vegetables',Fruit:'grocery.cat.fruit',Brood:'grocery.cat.bread',Ontbijt:'grocery.cat.breakfast',Zuivel:'grocery.cat.dairy',Vlees:'grocery.cat.meat',Vis:'grocery.cat.fish',Vega:'grocery.cat.vegetarian',Voorraad:'grocery.cat.pantry',Snacks:'grocery.cat.snacks',Dranken:'grocery.cat.drinks',Diepvries:'grocery.cat.frozen',Huishouden:'grocery.cat.household',Verzorging:'grocery.cat.care',Baby:'grocery.cat.baby',Huisdieren:'grocery.cat.pets',Elektronica:'grocery.cat.electronics',Wonen:'grocery.cat.home',Reizen:'grocery.cat.travel',Overig:'grocery.cat.other'};
+  function categoryRank(cat){if(cat==='Overig')return 999;var i=CATEGORY_ORDER.indexOf(cat);return i>=0?i:500;}
+  function categoryLabel(cat){return CATEGORY_I18N[cat]?tr(CATEGORY_I18N[cat],cat):cat;}
+  function categoryIcon(cat){var r=window.FamilyAppUtilityIconResolver;return r&&typeof r.render==='function'?r.render(cat,null,{size:'sm',name:''}):'';}
+  function compareItems(a,b){var ca=category(a),cb=category(b),ra=categoryRank(ca),rb=categoryRank(cb);if(ra!==rb)return ra-rb;if(ca!==cb)return ca<cb?-1:1;return Number(b.createdAt||0)-Number(a.createdAt||0);}
   function qty(item){return String(item&&item.qty||((item&&item.amount!=null?item.amount:1)+' '+(item&&item.unit||'st')));}
   function allItems(){return Object.keys(localItems).map(function(key){var row=localItems[key];return row?Object.assign({},row,{_key:row._key||key}):null;}).filter(Boolean);}
-  function sortedVisible(){var done=currentView==='done';return allItems().filter(function(item){return !!item.done===done;}).sort(function(a,b){return Number(b.createdAt||0)-Number(a.createdAt||0);});}
+  function sortedVisible(){var done=currentView==='done';return allItems().filter(function(item){return !!item.done===done;}).sort(compareItems);}
   function counts(){var open=0,done=0;allItems().forEach(function(item){if(item.done)done++;else open++;});return{open:open,done:done};}
 
   function ensureStyles(){
@@ -59,9 +70,16 @@
       '#screen-shop .shopv2-tab.active{background:var(--c-surface);color:#285c2b;box-shadow:0 5px 14px rgba(39,70,35,.10),inset 0 0 0 1px rgba(75,132,56,.11)}',
       '#screen-shop .shopv2-tab.active strong{background:#dcefd5;color:#285c2b}',
 
-      /* One continuous native-style list instead of a stack of cards. */
-      '#screen-shop .shopv2-list{display:flex;flex-direction:column;gap:0;min-height:72px;padding:0;background:var(--c-surface);border:1px solid rgba(72,91,68,.07);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(34,45,35,.035)}',
+      /* Products are grouped per store section; each section is one continuous native-style list. */
+      '#screen-shop .shopv2-list{display:flex;flex-direction:column;gap:12px;padding:0}',
       '#screen-shop .shopv2-list:empty{display:none}',
+      '#screen-shop .shopv2-group{background:var(--c-surface);border:1px solid rgba(72,91,68,.07);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(34,45,35,.035)}',
+      '#screen-shop .shopv2-group-head{display:flex;align-items:center;gap:8px;padding:9px 12px 8px;background:var(--c-surface2);border-bottom:1px solid rgba(77,96,73,.08)}',
+      '#screen-shop .shopv2-group-icon{width:22px;height:22px;display:grid;place-items:center;flex:0 0 auto}',
+      '#screen-shop .shopv2-group-icon .fa-icon{max-width:22px;max-height:22px}',
+      '#screen-shop .shopv2-group-title{flex:1;min-width:0;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--c-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '#screen-shop .shopv2-group-count{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:rgba(89,104,86,.08);display:grid;place-items:center;font-size:11px;font-weight:850;color:var(--c-text2)}',
+      '#screen-shop .shopv2-group-items{display:flex;flex-direction:column;gap:0}',
       '#screen-shop .shopv2-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:stretch;border:0;background:transparent;border-radius:0;min-height:58px;overflow:visible;contain:layout paint;box-shadow:none}',
       '#screen-shop .shopv2-item+.shopv2-item:before{content:"";position:absolute;left:73px;right:10px;top:0;height:1px;background:rgba(77,96,73,.105);pointer-events:none}',
       '#screen-shop .shopv2-item-main{min-width:0;border:0;background:transparent;display:grid;grid-template-columns:28px 38px minmax(0,1fr);align-items:center;gap:8px;padding:7px 4px 7px 10px;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
@@ -115,7 +133,7 @@
     +'<button type="button" class="shopv2-item-main" data-action="toggle" data-item-key="'+esc(key)+'" aria-label="'+esc(item.done?tr('shop.toggleOpen','Terug naar te kopen: '+item.name,{name:item.name}):tr('shop.toggleBought','Markeer gekocht: '+item.name,{name:item.name}))+'">'
     +'<span class="shopv2-check '+(item.done?'done':'')+'">'+(item.done?checkSvg():'')+'</span>'
     +'<span class="shopv2-product">'+utilityIcon(item,'lg')+'</span>'
-    +'<span class="shopv2-info"><span class="shopv2-name">'+esc(item.name)+'</span><span class="shopv2-meta">'+esc(qty(item))+' · '+esc(category(item))+'</span></span></button>'
+    +'<span class="shopv2-info"><span class="shopv2-name">'+esc(item.name)+'</span><span class="shopv2-meta">'+esc(qty(item))+'</span></span></button>'
     +'<button type="button" class="shopv2-delete" data-action="delete" data-item-key="'+esc(key)+'" aria-label="'+esc(tr('shop.deleteItem','Verwijder '+item.name,{name:item.name}))+'">×</button></div>';}
 
   function mount(){
@@ -139,11 +157,24 @@
     var clear=document.getElementById('shopv2-clear');if(clear)clear.classList.toggle('show',currentView==='done'&&c.done>0);updateListMeta();
   }
   function updateEmpty(){var visible=sortedVisible(),empty=document.getElementById('shopv2-empty');if(!empty)return;var show=visible.length===0;empty.classList.toggle('show',show);if(show){var title=document.getElementById('shopv2-empty-title'),copy=document.getElementById('shopv2-empty-copy');if(currentView==='open'){title.textContent=tr('shop.allAtHome','Alles in huis');copy.textContent=tr('shop.emptyOpen','Voeg een product toe wanneer je iets nodig hebt.');}else{title.textContent=tr('shop.noneBought','Nog niets gekocht');copy.textContent=tr('shop.emptyBought','Afgevinkte producten verschijnen hier direct.');}}}
-  function updateRow(el,item){if(!el)return;var name=el.querySelector('.shopv2-name'),meta=el.querySelector('.shopv2-meta'),product=el.querySelector('.shopv2-product'),check=el.querySelector('.shopv2-check');if(name&&name.textContent!==String(item.name||''))name.textContent=item.name||'';if(meta)meta.textContent=qty(item)+' · '+category(item);if(product)product.innerHTML=utilityIcon(item,'lg');if(check){check.classList.toggle('done',!!item.done);check.innerHTML=item.done?checkSvg():'';}}
+  function updateRow(el,item){if(!el)return;var name=el.querySelector('.shopv2-name'),meta=el.querySelector('.shopv2-meta'),product=el.querySelector('.shopv2-product'),check=el.querySelector('.shopv2-check');if(name&&name.textContent!==String(item.name||''))name.textContent=item.name||'';if(meta)meta.textContent=qty(item);if(product)product.innerHTML=utilityIcon(item,'lg');if(check){check.classList.toggle('done',!!item.done);check.innerHTML=item.done?checkSvg():'';}}
+  function groupId(cat){return 'shopv2-group-'+domKey(cat);}
+  function groupHtml(cat){return '<section class="shopv2-group" data-group-key="'+esc(cat)+'" id="'+groupId(cat)+'"><div class="shopv2-group-head"><span class="shopv2-group-icon">'+categoryIcon(cat)+'</span><span class="shopv2-group-title">'+esc(categoryLabel(cat))+'</span><span class="shopv2-group-count">0</span></div><div class="shopv2-group-items"></div></section>';}
+  function setGroupCount(group,count){var badge=group&&group.querySelector('.shopv2-group-count');if(badge&&badge.textContent!==String(count))badge.textContent=count;}
+  // Instant tap path: drop sections that became empty and refresh section counts without a full reconcile.
+  function tidyGroups(){var list=document.getElementById('shopv2-list');if(!list)return;Array.prototype.slice.call(list.querySelectorAll('.shopv2-group')).forEach(function(group){var box=group.querySelector('.shopv2-group-items'),count=box?box.children.length:0;if(!count)group.remove();else setGroupCount(group,count);});}
   function reconcileVisible(){
-    if(!mount())return;var list=document.getElementById('shopv2-list');if(!list)return;var visible=sortedVisible(),wanted={};visible.forEach(function(item){wanted[String(item._key)]=item;});
-    Array.prototype.slice.call(list.children).forEach(function(el){var key=el.getAttribute('data-item-key');if(!wanted[key])el.remove();});
-    visible.forEach(function(item,index){var key=String(item._key),el=document.getElementById('shopv2-item-'+domKey(key));if(!el){var holder=document.createElement('div');holder.innerHTML=rowHtml(item);el=holder.firstElementChild;}else updateRow(el,item);var current=list.children[index];if(current!==el)list.insertBefore(el,current||null);});
+    if(!mount())return;var list=document.getElementById('shopv2-list');if(!list)return;var visible=sortedVisible(),order=[],byCat={};
+    visible.forEach(function(item){var cat=category(item);if(!byCat[cat]){byCat[cat]=[];order.push(cat);}byCat[cat].push(item);});
+    Array.prototype.slice.call(list.children).forEach(function(el){var key=el.getAttribute('data-group-key');if(!key||!byCat[key])el.remove();});
+    order.forEach(function(cat,groupIndex){
+      var group=document.getElementById(groupId(cat));if(!group){var gh=document.createElement('div');gh.innerHTML=groupHtml(cat);group=gh.firstElementChild;}
+      var currentGroup=list.children[groupIndex];if(currentGroup!==group)list.insertBefore(group,currentGroup||null);
+      var box=group.querySelector('.shopv2-group-items'),items=byCat[cat],wanted={};items.forEach(function(item){wanted[String(item._key)]=true;});
+      Array.prototype.slice.call(box.children).forEach(function(el){if(!wanted[el.getAttribute('data-item-key')])el.remove();});
+      items.forEach(function(item,index){var key=String(item._key),el=document.getElementById('shopv2-item-'+domKey(key));if(!el){var holder=document.createElement('div');holder.innerHTML=rowHtml(item);el=holder.firstElementChild;}else updateRow(el,item);var current=box.children[index];if(current!==el)box.insertBefore(el,current||null);});
+      setGroupCount(group,items.length);
+    });
     updateTabs();updateEmpty();
   }
 
@@ -172,9 +203,9 @@
     var st=store(),row=st&&st.active?st.active():null,item=localItems[key];if(!row||!item)return;
     var id=laneId(row,key),lane=lanes[id];if(!lane)lane=lanes[id]={scope:row.scope,listId:row.list.id,itemKey:key,baseDone:!!item.done,desiredDone:!!item.done,baseItem:clone(item),dirty:false,writing:false};
     lane.desiredDone=!item.done;lane.dirty=true;item.done=lane.desiredDone;localItems[key]=item;
-    var el=document.getElementById('shopv2-item-'+domKey(key));if(el)el.remove();updateTabs();updateEmpty();scheduleFlush();
+    var el=document.getElementById('shopv2-item-'+domKey(key));if(el)el.remove();tidyGroups();updateTabs();updateEmpty();scheduleFlush();
   }
-  function deleteItem(key){var st=store(),item=localItems[key];if(!st||!item)return;delete localItems[key];var el=document.getElementById('shopv2-item-'+domKey(key));if(el)el.remove();updateTabs();updateEmpty();st.deleteItem(key).catch(function(error){console.warn('[ShoppingPageV2] delete failed',error);toast(tr('shop.deleteFailed','Verwijderen mislukt'));syncFromStore();});}
+  function deleteItem(key){var st=store(),item=localItems[key];if(!st||!item)return;delete localItems[key];var el=document.getElementById('shopv2-item-'+domKey(key));if(el)el.remove();tidyGroups();updateTabs();updateEmpty();st.deleteItem(key).catch(function(error){console.warn('[ShoppingPageV2] delete failed',error);toast(tr('shop.deleteFailed','Verwijderen mislukt'));syncFromStore();});}
   function clearDone(){var st=store();if(!st)return;var backup=clone(localItems);Object.keys(localItems).forEach(function(key){if(localItems[key]&&localItems[key].done)delete localItems[key];});reconcileVisible();st.clearDone().then(function(){toast(tr('shop.boughtRemoved','Gekochte items verwijderd'));}).catch(function(error){console.warn('[ShoppingPageV2] clear done failed',error);localItems=backup;reconcileVisible();toast(tr('shop.clearFailed','Legen mislukt'));});}
   function setView(view){currentView=view==='done'?'done':'open';reconcileVisible();}
 
@@ -202,6 +233,5 @@
   window.renderShop=render;window.toggleShop=toggleItem;window.deleteShop=deleteItem;window.resetShop=clearDone;window.highlightShopItem=highlightShopItem;window.wireShopAddButton=wireShopAddButton;window.ShopRenderer={version:VERSION,render:render};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
   window.addEventListener('pagehide',flushAll);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushAll();});
+  window.addEventListener('familyapp:language-changed',function(){try{mounted=false;screen=null;render();}catch(error){}});
 })();
-
-window.addEventListener('familyapp:language-changed',function(){try{mounted=false;screen=null;render();}catch(error){}});

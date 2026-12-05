@@ -9,7 +9,7 @@
 (function(){
   var VERSION = '1.3.0';
   function tr(key,fallback,params){try{if(window.FamilyI18n&&typeof window.FamilyI18n.t==='function'){var value=window.FamilyI18n.t(key,params||{});if(value&&value!==key)return value;}}catch(error){}return fallback;}
-  function catLabel(value){var map={Groente:'grocery.cat.vegetables',Fruit:'grocery.cat.fruit',Zuivel:'grocery.cat.dairy',Brood:'grocery.cat.bread',Vlees:'grocery.cat.meat',Dranken:'grocery.cat.drinks',Overig:'grocery.cat.other'};return tr(map[value]||'',value);}
+  function catLabel(value){var map={Groente:'grocery.cat.vegetables',Fruit:'grocery.cat.fruit',Zuivel:'grocery.cat.dairy',Brood:'grocery.cat.bread',Ontbijt:'grocery.cat.breakfast',Vlees:'grocery.cat.meat',Vis:'grocery.cat.fish',Vega:'grocery.cat.vegetarian',Voorraad:'grocery.cat.pantry',Snacks:'grocery.cat.snacks',Dranken:'grocery.cat.drinks',Diepvries:'grocery.cat.frozen',Huishouden:'grocery.cat.household',Verzorging:'grocery.cat.care',Baby:'grocery.cat.baby',Huisdieren:'grocery.cat.pets',Elektronica:'grocery.cat.electronics',Wonen:'grocery.cat.home',Reizen:'grocery.cat.travel',Overig:'grocery.cat.other'};return tr(map[value]||'',value);}
   function familyLabel(){return tr('auth.family','FAMILIE').toLowerCase().replace(/^./,function(x){return x.toUpperCase();});}
   var STYLE_ID = 'grocery-add-sheet-style';
 

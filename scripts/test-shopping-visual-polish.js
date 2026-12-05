@@ -7,7 +7,7 @@ const sheet=fs.readFileSync('src/modules/shop/groceryAddSheet.js','utf8');
 const resolver=fs.readFileSync('src/ui/icons/familyAppUtilityIconResolver.js','utf8');
 const basket=fs.readFileSync('src/ui/icons/assets/familyapp-product-basket.svg','utf8');
 
-assert.ok(page.includes("var VERSION='2.1.0'"),'shopping visual polish must be installed');
+assert.ok(page.includes("var VERSION='2.2.0'"),'shopping visual polish must be installed');
 assert.ok(page.includes('width:23px;height:23px'),'shopping checkbox must be visually slim');
 assert.ok(page.includes('border:1.4px solid #9fb39b'),'shopping checkbox must use a light ring');
 assert.ok(page.includes('shopv2-product{width:38px;height:38px;background:transparent;border:0;border-radius:0'),'product artwork must not sit inside a square tile/outline');
