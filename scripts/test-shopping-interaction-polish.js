@@ -36,7 +36,7 @@ assert.ok(duplicates.includes('.shopping-conflict-modal .fam-modal-title{color:#
 assert.ok(guard.includes('CANONICAL LEGACY SYNC GUARD v3.1.0'),'anti-flicker sync guard version must be active');
 assert.ok(!guard.includes('window._renderScreen(window._currentScreen)'),'legacy root listener must not rebuild the current screen generically');
 assert.ok(guard.includes("window._currentScreen==='tasks'"),'only changed recurring-task data may request a Tasks render');
-assert.ok(loader.includes('shoppingPageV2.js?v=2'),'served runtime must load the rebuilt shopping presentation');
+assert.ok(loader.includes('shoppingPageV2.js?v=3'),'served runtime must load the rebuilt shopping presentation');
 assert.ok(loader.includes('shoppingRecipeDuplicateResolver.js?v=1'),'served runtime must load duplicate handling independently');
 assert.ok(!loader.includes('shopInteractionBurstPolish.js'),'obsolete burst patch must not be served');
 assert.ok(loader.includes('taskLegacySyncGuard.js?v=3'),'served runtime must keep the anti-flicker guard');

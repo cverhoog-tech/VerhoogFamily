@@ -1,6 +1,8 @@
 'use strict';
 // ============================================================
-// RECIPE INGREDIENT PICKER v1.0.0
+// RECIPE INGREDIENT PICKER v1.1.0
+// v1.1.0: driven by the household pantry (PantryStore, Voorraad tab):
+// genoeg -> unticked 'In voorraad', bijna op / op -> ticked with a label.
 // Before recipe ingredients go to a shopping list, the user ticks what is
 // actually needed. Pantry staples ("altijd in huis") start unticked and are
 // shared per household (families/{id}/pantryStaples); products already open
@@ -11,7 +13,7 @@
 // ============================================================
 (function(){
   if(window.RecipeIngredientPicker)return;
-  var VERSION='1.0.0';
+  var VERSION='1.1.0';
   var STYLE_ID='recipe-ingredient-picker-style';
   var LEARN_KEY='familyapp-pantry-unticks-v1';
   var SUGGEST_AFTER=2;
@@ -38,6 +40,7 @@
   function loadOverrides(){
     var c=context(),hid=c&&c.householdId||null;
     if(householdOverrides&&overridesFor===hid)return Promise.resolve(householdOverrides);
+    if(window.PantryStore&&PantryStore.isReady())return Promise.resolve({});
     var ref=staplesRef();if(!ref)return Promise.resolve({});
     var done=false;
     return new Promise(function(resolve){
@@ -48,6 +51,16 @@
         householdOverrides=map;overridesFor=hid;resolve(map);
       }).catch(function(){if(!done){done=true;clearTimeout(timer);resolve(householdOverrides||{});}});
     });
+  }
+  // Pantry state for an ingredient: 'never' (water), 'genoeg', 'bijna', 'op' or null.
+  function pantryState(name,overrides){
+    var P=window.PantryStore;
+    if(P&&typeof P.find==='function'){
+      if(P.neverBuy(name))return'never';
+      var it=P.find(name);if(it)return it.status==='bijna'||it.status==='op'?it.status:'genoeg';
+      if(P.isReady())return null;
+    }
+    return isStaple(name,overrides)?'genoeg':null;
   }
   function isStaple(name,overrides){
     var n=canonical(name);if(!n)return false;
@@ -104,16 +117,23 @@
       '.rip-badge.onlist{background:rgba(3,112,106,.12);color:var(--c-primary,#03706a)}',
       '.rip-link{border:0;background:none;padding:2px 0;font-size:11.5px;font-weight:800;color:var(--c-primary,#03706a);text-decoration:underline;text-underline-offset:2px}',
       '.rip-suggest{font-size:11.5px;color:var(--c-text2)}',
-      '.rip-link[data-unstaple]{color:var(--c-text2);font-weight:700}'
+      '.rip-link.muted{color:var(--c-text2);font-weight:700}',
+      '.rip-badge.stock{background:#dff1e6;color:#1f6b3d}',
+      '.rip-badge.out{background:#fbe1dd;color:#a3392c}'
     ].join('\n');document.head.appendChild(s);
   }
 
   function rowHtml(r,i){
     var meta='';
-    if(r.staple)meta+='<span class="rip-badge staple">'+esc(tr('recipes.picker.staple','Altijd in huis'))+'</span><button type="button" class="rip-link" data-unstaple="'+i+'">'+esc(tr('recipes.picker.unmarkStaple','Toch niet altijd in huis'))+'</button>';
-    else if(r.onList)meta+='<span class="rip-badge onlist">'+esc(tr('recipes.picker.onList','Staat al op de lijst'))+'</span>';
-    else if(r.suggest&&!r.checked)meta+='<span class="rip-suggest">'+esc(tr('recipes.picker.suggest','Vaak al in huis.'))+'</span> <button type="button" class="rip-link" data-staple="'+i+'">'+esc(tr('recipes.picker.markStapleQ','Altijd in huis?'))+'</button>';
-    else if(!r.checked)meta+='<button type="button" class="rip-link" data-staple="'+i+'">'+esc(tr('recipes.picker.markStaple','Markeer als altijd in huis'))+'</button>';
+    if(r.state==='never')meta+='<span class="rip-badge">'+esc(tr('recipes.picker.never','Geen boodschap'))+'</span>';
+    else if(r.state==='genoeg')meta+='<span class="rip-badge stock">'+esc(tr('recipes.picker.inStock','In voorraad'))+'</span><button type="button" class="rip-link muted" data-out="'+i+'">'+esc(tr('recipes.picker.isOut','Is op'))+'</button>';
+    else if(r.state==='bijna')meta+='<span class="rip-badge staple">'+esc(tr('recipes.picker.low','Bijna op'))+'</span>';
+    else if(r.state==='op')meta+='<span class="rip-badge out">'+esc(tr('recipes.picker.out','Op in voorraad'))+'</span>';
+    if(r.onList)meta+='<span class="rip-badge onlist">'+esc(tr('recipes.picker.onList','Staat al op de lijst'))+'</span>';
+    if(!r.state&&!r.onList&&!r.checked){
+      if(r.suggest)meta+='<span class="rip-suggest">'+esc(tr('recipes.picker.suggest','Vaak al in huis.'))+'</span> ';
+      meta+='<button type="button" class="rip-link" data-stock="'+i+'">'+esc(tr('recipes.picker.toStock','In voorraad zetten'))+'</button>';
+    }
     return '<div class="rip-row'+(r.checked?' is-on':'')+'" data-row="'+i+'" role="checkbox" aria-checked="'+(r.checked?'true':'false')+'" tabindex="0"><span class="rip-box">'+(r.checked?'\u2713':'')+'</span><span class="rip-copy"><span class="rip-name">'+esc(r.text)+'</span>'+(meta?'<span class="rip-meta">'+meta+'</span>':'')+'</span></div>';
   }
   function bodyHtml(groups,rows,multi){
@@ -137,10 +157,10 @@
         var g={name:recipe.name||tr('recipes.recipe','Recept'),rows:[]};
         (recipe.ingredients||[]).forEach(function(ing,ii){
           var text=ingredientText(ing);if(!text)return;var name=productName(text),key=canonical(name);
-          var staple=isStaple(name,overrides),already=!!onList[key];
+          var state=pantryState(name,overrides),staple=state==='genoeg',already=!!onList[key];
           // Same product in several recipes this week: only the first is pre-ticked.
           var dupe=recipes.length>1&&seen[key];seen[key]=true;
-          rows.push({recipe:ri,ingredient:ii,text:text,name:name,staple:staple,onList:already,suggest:(memory[key]||0)>=SUGGEST_AFTER,checked:!(staple||already||dupe)});
+          rows.push({recipe:ri,ingredient:ii,text:text,name:name,state:state,staple:staple,onList:already,suggest:(memory[key]||0)>=SUGGEST_AFTER,checked:!(staple||state==='never'||already||dupe)});
           g.rows.push(rows.length-1);
         });
         if(g.rows.length)groups.push(g);
@@ -162,10 +182,11 @@
             modal=ctx.modal;render();
             modal.addEventListener('click',function(ev){
               var t=ev.target;
-              var mark=t.closest&&t.closest('[data-staple],[data-unstaple]');
-              if(mark){ev.stopPropagation();var idx=Number(mark.getAttribute('data-staple')||mark.getAttribute('data-unstaple')),on=mark.hasAttribute('data-staple'),r=rows[idx];
-                rows.forEach(function(x){if(canonical(x.name)===canonical(r.name)){x.staple=on;x.checked=on?false:!x.onList;}});
-                render();setStaple(r.name,on).then(function(ok){toast(ok?(on?tr('recipes.picker.savedStaple','{{name}} staat nu op \u201caltijd in huis\u201d',{name:r.name}):tr('recipes.picker.removedStaple','{{name}} is niet meer \u201caltijd in huis\u201d',{name:r.name})):tr('recipes.picker.saveFailed','Opslaan mislukt'));});return;}
+              var mark=t.closest&&t.closest('[data-stock],[data-out]');
+              if(mark){ev.stopPropagation();var toStock=mark.hasAttribute('data-stock'),idx=Number(mark.getAttribute(toStock?'data-stock':'data-out')),r=rows[idx],P=window.PantryStore,same=function(x){return canonical(x.name)===canonical(r.name);};
+                rows.forEach(function(x){if(same(x)){x.state=toStock?'genoeg':'op';x.staple=toStock;x.checked=toStock?false:true;}});render();
+                var job=P?(toStock?P.add(r.name,'genoeg'):P.setStatus(r.name,'op')):setStaple(r.name,toStock);
+                Promise.resolve(job).then(function(){toast(toStock?tr('recipes.picker.addedStock','{{name}} staat nu in de voorraad',{name:r.name}):tr('recipes.picker.markedOut','{{name}} staat in de voorraad als op',{name:r.name}));}).catch(function(){toast(tr('recipes.picker.saveFailed','Opslaan mislukt'));});return;}
               var all=t.closest&&t.closest('[data-all]');
               if(all){var v=all.getAttribute('data-all')==='1';rows.forEach(function(x){x.checked=v;});render();return;}
               var row=t.closest&&t.closest('[data-row]');

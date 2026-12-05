@@ -8,9 +8,9 @@ const resolver=fs.readFileSync('src/ui/icons/familyAppUtilityIconResolver.js','u
 const classifier=fs.readFileSync('src/modules/shop/groceryProductClassifier.js','utf8');
 const loader=fs.readFileSync('api/app.js','utf8');
 
-assert.ok(page.includes("var VERSION='2.2.0'"),'STEP 7 must serve the rebuilt ShoppingPageV2 presentation');
+assert.ok(page.includes("var VERSION='2.3.0'"),'STEP 7 must serve the rebuilt ShoppingPageV2 presentation');
 assert.ok(page.includes('FLUSH_IDLE_MS=220'),'canonical writes must be deferred behind a short idle window');
-assert.ok(page.includes("grid-template-columns:repeat(2,minmax(0,1fr))"),'Te kopen and Gekocht controls must be exactly equal width');
+assert.ok(page.includes("grid-template-columns:repeat(3,minmax(0,1fr))"),"Te kopen, Gekocht and Voorraad controls must be exactly equal width");
 assert.ok(page.includes("height:48px"),'Te kopen and Gekocht controls must share the same compact fixed height');
 assert.ok(page.includes("<span>Te kopen</span>")&&page.includes("<span>Gekocht</span>"),'rebuilt status controls must use text labels');
 assert.ok(!page.includes('🛒 Te kopen')&&!page.includes('✅ Gekocht'),'rebuilt status controls must not use generic emoji icons');
@@ -34,8 +34,8 @@ assert.ok(resolver.includes("'📦':'utilityCategory'"),'legacy box values must 
 assert.ok(resolver.includes("if(key==='utilityCategory')return renderProductBasket(clean)"),'unknown products must render the dedicated mixed product basket');
 assert.ok(!classifier.includes("result('Overig','📦'"),'classifier must no longer emit a box for unknown products');
 
-const storeIndex=loader.indexOf('src/modules/shop/shoppingListStore.js?v=1');
-const pageIndex=loader.indexOf('src/modules/shop/shoppingPageV2.js?v=2');
+const storeIndex=loader.indexOf('src/modules/shop/shoppingListStore.js?v=2');
+const pageIndex=loader.indexOf('src/modules/shop/shoppingPageV2.js?v=3');
 const duplicateIndex=loader.indexOf('src/modules/shop/shoppingRecipeDuplicateResolver.js?v=1');
 const addIndex=loader.indexOf('src/modules/shop/groceryAddSheet.js?v=4');
 assert.ok(storeIndex>=0&&pageIndex>storeIndex&&duplicateIndex>pageIndex&&addIndex>duplicateIndex,'ShoppingPageV2 runtime order must preserve canonical store, duplicate resolver and add sheet');

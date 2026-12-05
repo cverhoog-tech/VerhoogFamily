@@ -22,7 +22,7 @@
   var SECTION_RULES=[
     ['Diepvries','1 st',/diepvries|\bijs(je|jes)?\b|ijsblok|bevroren|frikandel|kroket|bitterbal|\bfriet|\bpatat|loempia|kibbeling|vissticks/],
     ['Ontbijt','1 st',/hagelslag|pindakaas|\bjam\b|muesli|cornflakes|ontbijt|havermout|granola|\bhoning|appelstroop|chocopasta|chocoladepasta|nutella|beschuit|vlokken|speculoos pasta/],
-    ['Voorraad','1 st',/puree|saus\b|sauzen|soep|bouillon|\bblik|azijn|ketchup|mayo|mosterd|\bpesto|curry|linzen|kikkererwt|noedel|couscous|\bbloem\b|\bmeel\b|suiker|\bzout\b|\bpeper\b|kruiden|specerij|bakpoeder|\bgist\b|olie\b|\bpasta\b|spaghetti|macaroni|penne|lasagne|rijst|quinoa|bonen in|wraps?\b|taco|tortilla chips|olijf|olijven|augurk|zilveruitjes/],
+    ['Voorraad','1 st',/puree|saus\b|sauzen|soep|bouillon|\bblik|azijn|ketchup|mayo|mosterd|\bpesto|curry|linzen|kikkererwt|noedel|couscous|\bbloem\b|\bmeel\b|suiker|\bzout\b|\bpeper\b|kruiden|specerij|bakpoeder|\bgist\b|olie\b|\bpasta\b|spaghetti|macaroni|penne|lasagne|rijst|quinoa|bonen in|wraps?\b|taco|tortilla chips|olijf|olijven|augurk|zilveruitjes|kokosmelk|kokosroom|vissaus|sojasaus|ketjap|sambal|currypasta|oestersaus/],
     ['Snacks','1 zak',/chips|\bkoek|koeken|koekje|chocola|\bsnoep|\bdrop\b|dropjes|nootjes|\bnoten\b|cashew|pinda|borrel|popcorn|toffee|\breep|winegum|snickers|twix|\bmars\b|\bm&m|stroopwafel|ontbijtkoek|biscuit|liga|sultana|zoutjes|tuc\b|pretzel/],
     ['Vega','1 st',/\btofu|tempeh|vegetarisch|\bvega\b|veganistisch|falafel|seitan|quorn|plantaardig|vegaburger|vegaschijf/],
     ['Vis','1 st',/tonijn|garnaal|garnalen|kabeljauw|haring|makreel|pangasius|mossel|zalm|forel|kibbeling|surimi|ansjovis|sardine|\bvis\b|visfilet/],

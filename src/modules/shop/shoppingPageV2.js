@@ -1,6 +1,7 @@
 'use strict';
 // ============================================================
-// SHOPPING PAGE v2.2.0
+// SHOPPING PAGE v2.3.0
+// v2.3.0 adds the Voorraad (pantry) tab and refills pantry items when bought.
 // STEP 7 mobile-first presentation rebuild.
 // v2.2.0 groups products per store section (Groente, Zuivel, Snacks, ...)
 // in a supermarket walking order, so you can pick everything per aisle.
@@ -10,7 +11,7 @@
 (function(){
   if(window.ShoppingPageV2)return;
 
-  var VERSION='2.2.0';
+  var VERSION='2.3.0';
   var FLUSH_IDLE_MS=220;
   var STYLE_ID='shopping-page-v2-style';
   var mounted=false;
@@ -64,7 +65,7 @@
       '#screen-shop .shopv2-picker-copy small{display:block;color:var(--c-muted);font-size:11.5px;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '#screen-shop .shopv2-chevron{font-size:17px;line-height:1;color:var(--c-muted);padding-left:4px;flex:0 0 auto}',
 
-      '#screen-shop .shopv2-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 12px;padding:4px;border:1px solid rgba(65,88,61,.07);background:var(--c-surface2);border-radius:18px;box-shadow:inset 0 1px 3px rgba(26,45,25,.05)}',
+      '#screen-shop .shopv2-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 12px;padding:4px;border:1px solid rgba(65,88,61,.07);background:var(--c-surface2);border-radius:18px;box-shadow:inset 0 1px 3px rgba(26,45,25,.05)}',
       '#screen-shop .shopv2-tab{width:100%;height:48px;border-radius:14px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--c-text2);font-size:13.5px;font-weight:850;touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
       '#screen-shop .shopv2-tab strong{min-width:25px;height:25px;border-radius:999px;background:rgba(89,104,86,.08);display:grid;place-items:center;font-size:11px;color:var(--c-text2)}',
       '#screen-shop .shopv2-tab.active{background:var(--c-surface);color:#285c2b;box-shadow:0 5px 14px rgba(39,70,35,.10),inset 0 0 0 1px rgba(75,132,56,.11)}',
@@ -73,6 +74,11 @@
       /* Products are grouped per store section; each section is one continuous native-style list. */
       '#screen-shop .shopv2-list{display:flex;flex-direction:column;gap:12px;padding:0}',
       '#screen-shop .shopv2-list:empty{display:none}',
+      '#screen-shop .shopv2-pantry{display:none}',
+      '#screen-shop .shopv2-shell.is-pantry .shopv2-pantry{display:block}',
+      '#screen-shop .shopv2-shell.is-pantry .shopv2-list,#screen-shop .shopv2-shell.is-pantry .shopv2-empty,#screen-shop .shopv2-shell.is-pantry .shopv2-clear{display:none!important}',
+      '#screen-shop .shopv2-tab strong.warn{background:#fff0d9;color:#a35d0c}',
+      '@media(max-width:380px){#screen-shop .shopv2-tab{font-size:12.5px;gap:5px}#screen-shop .shopv2-tab strong{min-width:22px;height:22px}}',
       '#screen-shop .shopv2-group{background:var(--c-surface);border:1px solid rgba(72,91,68,.07);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(34,45,35,.035)}',
       '#screen-shop .shopv2-group-head{display:flex;align-items:center;gap:8px;padding:9px 12px 8px;background:var(--c-surface2);border-bottom:1px solid rgba(77,96,73,.08)}',
       '#screen-shop .shopv2-group-icon{width:22px;height:22px;display:grid;place-items:center;flex:0 0 auto}',
@@ -122,8 +128,9 @@
   function markup(){return '<div class="shopv2-shell">'
     +'<div class="shopv2-top"><h2>'+tr('shop.title','Boodschappen')+'</h2><button type="button" class="shopv2-add" id="shopv2-add">'+tr('shop.addPlus','+ Toevoegen')+'</button></div>'
     +'<button type="button" class="shopv2-picker" id="shopv2-picker"><span class="shopv2-picker-icon" id="shopv2-picker-icon"></span><span class="shopv2-picker-copy"><b id="shopv2-list-name">'+tr('shop.list','Winkellijst')+'</b><small id="shopv2-list-meta">'+tr('shop.familyLive','Gezin · live')+' · '+tr('shop.toBuyMeta','0 te kopen',{count:0})+'</small></span><span class="shopv2-chevron">⌄</span></button>'
-    +'<div class="shopv2-tabs" role="tablist" aria-label="'+tr('shop.title','Boodschappen')+'"><button type="button" class="shopv2-tab active" data-shop-view="open" role="tab" aria-selected="true"><span>'+tr('shop.toBuy','Te kopen')+'</span><strong id="shopv2-open-count">0</strong></button><button type="button" class="shopv2-tab" data-shop-view="done" role="tab" aria-selected="false"><span>'+tr('shop.bought','Gekocht')+'</span><strong id="shopv2-done-count">0</strong></button></div>'
+    +'<div class="shopv2-tabs" role="tablist" aria-label="'+tr('shop.title','Boodschappen')+'"><button type="button" class="shopv2-tab active" data-shop-view="open" role="tab" aria-selected="true"><span>'+tr('shop.toBuy','Te kopen')+'</span><strong id="shopv2-open-count">0</strong></button><button type="button" class="shopv2-tab" data-shop-view="done" role="tab" aria-selected="false"><span>'+tr('shop.bought','Gekocht')+'</span><strong id="shopv2-done-count">0</strong></button><button type="button" class="shopv2-tab" data-shop-view="pantry" role="tab" aria-selected="false"><span>'+tr('pantry.tab','Voorraad')+'</span><strong id="shopv2-pantry-count">0</strong></button></div>'
     +'<div class="shopv2-list" id="shopv2-list"></div>'
+    +'<div class="shopv2-pantry" id="shopv2-pantry"></div>'
     +'<div class="shopv2-empty" id="shopv2-empty"><div class="shopv2-empty-icon" id="shopv2-empty-icon"></div><b id="shopv2-empty-title"></b><small id="shopv2-empty-copy"></small></div>'
     +'<button type="button" class="shopv2-clear" id="shopv2-clear">'+tr('shop.clearBought','Gekochte items verwijderen')+'</button>'
     +'</div>';}
@@ -155,6 +162,15 @@
     var c=counts(),open=document.getElementById('shopv2-open-count'),done=document.getElementById('shopv2-done-count');if(open)open.textContent=c.open;if(done)done.textContent=c.done;
     document.querySelectorAll('#screen-shop [data-shop-view]').forEach(function(btn){var active=btn.getAttribute('data-shop-view')===currentView;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');});
     var clear=document.getElementById('shopv2-clear');if(clear)clear.classList.toggle('show',currentView==='done'&&c.done>0);updateListMeta();
+    updatePantryTab();
+  }
+  var pantrySubscribed=false;
+  function updatePantryTab(){
+    if(!pantrySubscribed&&window.PantryStore&&typeof PantryStore.subscribe==='function'){pantrySubscribed=true;PantryStore.subscribe(function(){updatePantryTab();});}
+    var shell=document.querySelector('#screen-shop .shopv2-shell'),badge=document.getElementById('shopv2-pantry-count'),panel=window.PantryPanel;
+    if(shell)shell.classList.toggle('is-pantry',currentView==='pantry');
+    if(badge&&panel){var low=panel.lowCount(),total=panel.count();badge.textContent=low||total;badge.classList.toggle('warn',low>0);badge.title=low?tr('pantry.lowBadge',low+' bijna op of op',{count:low}):'';}
+    if(currentView==='pantry'&&panel){var box=document.getElementById('shopv2-pantry');if(box&&!box.__rendered){box.__rendered=true;panel.render(box);}}
   }
   function updateEmpty(){var visible=sortedVisible(),empty=document.getElementById('shopv2-empty');if(!empty)return;var show=visible.length===0;empty.classList.toggle('show',show);if(show){var title=document.getElementById('shopv2-empty-title'),copy=document.getElementById('shopv2-empty-copy');if(currentView==='open'){title.textContent=tr('shop.allAtHome','Alles in huis');copy.textContent=tr('shop.emptyOpen','Voeg een product toe wanneer je iets nodig hebt.');}else{title.textContent=tr('shop.noneBought','Nog niets gekocht');copy.textContent=tr('shop.emptyBought','Afgevinkte producten verschijnen hier direct.');}}}
   function updateRow(el,item){if(!el)return;var name=el.querySelector('.shopv2-name'),meta=el.querySelector('.shopv2-meta'),product=el.querySelector('.shopv2-product'),check=el.querySelector('.shopv2-check');if(name&&name.textContent!==String(item.name||''))name.textContent=item.name||'';if(meta)meta.textContent=qty(item);if(product)product.innerHTML=utilityIcon(item,'lg');if(check){check.classList.toggle('done',!!item.done);check.innerHTML=item.done?checkSvg():'';}}
@@ -203,18 +219,19 @@
     var st=store(),row=st&&st.active?st.active():null,item=localItems[key];if(!row||!item)return;
     var id=laneId(row,key),lane=lanes[id];if(!lane)lane=lanes[id]={scope:row.scope,listId:row.list.id,itemKey:key,baseDone:!!item.done,desiredDone:!!item.done,baseItem:clone(item),dirty:false,writing:false};
     lane.desiredDone=!item.done;lane.dirty=true;item.done=lane.desiredDone;localItems[key]=item;
+    if(item.done&&window.PantryStore&&typeof PantryStore.onBought==='function'){try{PantryStore.onBought(item.name);}catch(e){}}
     var el=document.getElementById('shopv2-item-'+domKey(key));if(el)el.remove();tidyGroups();updateTabs();updateEmpty();scheduleFlush();
   }
   function deleteItem(key){var st=store(),item=localItems[key];if(!st||!item)return;delete localItems[key];var el=document.getElementById('shopv2-item-'+domKey(key));if(el)el.remove();tidyGroups();updateTabs();updateEmpty();st.deleteItem(key).catch(function(error){console.warn('[ShoppingPageV2] delete failed',error);toast(tr('shop.deleteFailed','Verwijderen mislukt'));syncFromStore();});}
   function clearDone(){var st=store();if(!st)return;var backup=clone(localItems);Object.keys(localItems).forEach(function(key){if(localItems[key]&&localItems[key].done)delete localItems[key];});reconcileVisible();st.clearDone().then(function(){toast(tr('shop.boughtRemoved','Gekochte items verwijderd'));}).catch(function(error){console.warn('[ShoppingPageV2] clear done failed',error);localItems=backup;reconcileVisible();toast(tr('shop.clearFailed','Legen mislukt'));});}
-  function setView(view){currentView=view==='done'?'done':'open';reconcileVisible();}
+  function setView(view){currentView=view==='done'||view==='pantry'?view:'open';var box=document.getElementById('shopv2-pantry');if(box&&currentView==='pantry'&&window.PantryPanel){box.__rendered=true;window.PantryPanel.render(box);}reconcileVisible();}
 
   function openListPicker(){
     var st=store();if(!st||!window.BottomSheet)return;var active=st.active();var html=st.all().map(function(row){return '<button type="button" class="shopping-list-option'+(active&&active.key===row.key?' active':'')+'" data-list-key="'+esc(row.key)+'"><span class="sl-icon">'+icon('utilityShopping','sm')+'</span><span style="flex:1;min-width:0"><b>'+esc(row.list.name)+'</b><small style="display:block;margin-top:2px;color:var(--c-text2)">'+(row.scope==='private'?tr('shop.onlyMe','Alleen ik'):tr('shop.familyLive','Gezin · live'))+'</small></span>'+(active&&active.key===row.key?'<span style="color:var(--c-primary);font-weight:900">✓</span>':'')+'</button>';}).join('')+'<button type="button" class="shopping-list-create" id="shopv2-create-list">＋ '+tr('shop.newList','Nieuwe lijst')+'</button>';
     window.BottomSheet.open({title:tr('shop.chooseList','Winkellijst kiezen'),html:html,onOpen:function(ctx){ctx.modal.querySelectorAll('[data-list-key]').forEach(function(btn){btn.onclick=function(){flushAll();st.setActiveList(btn.getAttribute('data-list-key'));ctx.close();};});var create=ctx.modal.querySelector('#shopv2-create-list');if(create)create.onclick=function(){ctx.close();setTimeout(openCreateList,170);};},actions:[{label:tr('common.close','Sluiten')}]});
   }
   function openCreateList(){var st=store();if(!st||!window.BottomSheet)return;window.BottomSheet.open({title:tr('shop.newShoppingList','Nieuwe winkellijst'),html:'<div class="fam-modal-field"><label>'+tr('shop.name','Naam')+'</label><input id="shopv2-new-list-name" placeholder="'+tr('shop.placeholderWeekly','bijv. Weekboodschappen')+'"></div><div class="fam-modal-field"><label>'+tr('shop.visibility','Zichtbaarheid')+'</label><select id="shopv2-new-list-privacy"><option value="household">'+tr('shop.household','Gezin')+'</option><option value="private">'+tr('shop.onlyMe','Alleen ik')+'</option></select></div>',actions:[{label:tr('common.cancel','Annuleren')},{label:tr('shop.createList','Lijst maken'),primary:true,onClick:function(ctx){var name=ctx.modal.querySelector('#shopv2-new-list-name').value.trim();if(!name)return false;st.createList({name:name,visibility:ctx.modal.querySelector('#shopv2-new-list-privacy').value}).catch(function(){toast(tr('shop.listCreateFailed','Lijst kon niet worden aangemaakt'));});}}]});}
-  function openAdd(){if(window.GroceryAddSheet&&typeof window.GroceryAddSheet.open==='function')window.GroceryAddSheet.open();else toast(tr('shop.addLoading','Toevoegen wordt geladen…'));}
+  function openAdd(){if(currentView==='pantry'){var inp=document.querySelector('#shopv2-pantry input[name="name"]');if(inp){inp.focus();return;}}if(window.GroceryAddSheet&&typeof window.GroceryAddSheet.open==='function')window.GroceryAddSheet.open();else toast(tr('shop.addLoading','Toevoegen wordt geladen…'));}
 
   function bindEvents(){
     var add=document.getElementById('shopv2-add'),picker=document.getElementById('shopv2-picker'),clear=document.getElementById('shopv2-clear');if(add)add.onclick=openAdd;if(picker)picker.onclick=openListPicker;if(clear)clear.onclick=clearDone;
