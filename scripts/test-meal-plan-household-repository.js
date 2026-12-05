@@ -32,7 +32,7 @@ assert.ok(bridgeSource.includes('recipeId:r?r.id:null'),'planner must persist re
 const repoIndex=loaderSource.indexOf('mealPlanHouseholdRepository.js?v=1');
 const storeIndex=loaderSource.indexOf('mealPlanStore.js?v=2');
 const bridgeIndex=loaderSource.indexOf('mealPlannerBottomSheetBridge.js?v=2');
-const uiIndex=loaderSource.indexOf('meals.js?v=4');
+const uiIndex=loaderSource.indexOf('meals.js?v=5');
 assert.ok(repoIndex>=0&&storeIndex>repoIndex&&bridgeIndex>storeIndex&&uiIndex>bridgeIndex,'meal runtime must load repository -> facade -> planner -> UI');
 assert.ok(rules.rules.families.$familyId.$sharedData,'family wildcard rules must protect canonical mealPlans child');
 assert.ok(String(rules.rules.families.$familyId.$sharedData['.write']).includes("members').child(auth.uid).child('status').val() === 'active'"),'canonical meal writes must require active household membership');
