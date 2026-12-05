@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
     html = html.replace('<script src="src/core/store.js"></script>','<script src="src/core/store.js?v=1"></script>');
     html = html.replace('<script src="src/core/utils.js"></script>','<script src="src/core/utils.js?v=2"></script>');
     html = html.replace('<script src="src/core/appIcon.js"></script>','<script src="src/core/appIcon.js?v=6"></script>');
-    html = html.replace('<script src="src/core/profile.legacy.js"></script>','<script src="src/core/sessionActions.js?v=1"></script>\n  <script src="src/core/avatarIdentityBridge.js?v=2"></script>\n  <script src="src/core/householdIdentityFirebaseBridge.js?v=5"></script>\n  <script src="src/core/profile.legacy.js?v=2"></script>');
+    html = html.replace('<script src="src/core/profile.legacy.js"></script>','<script src="src/core/sessionActions.js?v=1"></script>\n  <script src="src/core/avatarIdentityBridge.js?v=2"></script>\n  <script src="src/core/householdIdentityFirebaseBridge.js?v=5"></script>\n  <script src="src/core/profile.legacy.js?v=3"></script>');
     html = html.replace('<script src="src/core/addSheet.js"></script>','<script src="src/core/addSheet.js?v=1"></script>');
     html = html.replace('<script src="src/core/search.js"></script>','<script src="src/core/search.js?v=1"></script>');
     html = html.replace('<script src="src/core/swipe.js"></script>','<script src="src/core/swipe.js?v=1"></script>');

@@ -174,7 +174,7 @@ function renderProfile(){
   if(!document.querySelector('link[href*="profile.target.css"]')){
     var link=document.createElement('link'); link.rel='stylesheet'; link.href='/src/modules/profile/profile.target.css?v=step13-profile'; document.head.appendChild(link);
   }
-  import('/src/modules/profile/ProfileScreen.target.js?v=step13-profile').then(function(mod){
+  import('/src/modules/profile/ProfileScreen.target.js?v=step14-language').then(function(mod){
     mod.renderProfileScreen(container); _profileMounted=true; mountHouseholdLeave(container); if(window.FamilyAvatarIdentity) window.FamilyAvatarIdentity.sync();
     try{window.dispatchEvent(new CustomEvent('familyapp:profile-rendered'));}catch(e){}
   }).catch(function(err){ console.error('[ProfileBridge] Kon nieuwe profielmodule niet laden:',err); });
@@ -207,7 +207,7 @@ window.addEventListener('familyapp:avatar-updated',function(){
   if(window.FamilyAvatarIdentity) window.FamilyAvatarIdentity.sync();
   if(_profileMounted){
     var container=document.getElementById('screen-profile');
-    if(container && container.classList.contains('active')) import('/src/modules/profile/ProfileScreen.target.js?v=step12').then(function(mod){ mod.renderProfileScreen(container); mountHouseholdLeave(container); });
+    if(container && container.classList.contains('active')) import('/src/modules/profile/ProfileScreen.target.js?v=step14-language').then(function(mod){ mod.renderProfileScreen(container); mountHouseholdLeave(container); });
   }
 });
 window.addEventListener('familyapp:household-identity-synced',updateHeaderAvatar);
